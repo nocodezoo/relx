@@ -1,0 +1,16 @@
+# Evaluation config for RELX
+
+evaluation:
+  num_samples: 100
+  num_runs: 50
+  warmup_runs: 10
+
+metrics:
+  lpips_net: vgg
+  psnr_data_range: 1.0
+  ssim_data_range: 1.0
+
+benchmark:
+  batch_sizes: [1, 2, 4, 8]
+  latency_runs: 100
+  throughput_runs: 50

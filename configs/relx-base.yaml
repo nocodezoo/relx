@@ -1,0 +1,21 @@
+# Base config for RELX model architecture
+
+model:
+  name: relx
+  latent_dim: 768
+  motion_dim: 12
+  num_temporal_blocks: 3
+  num_heads: 8
+  mlp_ratio: 4.0
+  dropout: 0.1
+  num_frames: 8
+
+encoder:
+  clip_model: ViT-L/14
+  clip_pretrained: openai
+  freeze: true
+
+vae:
+  vae_model: stabilityai/sd-vae-ft-mse
+  quantization: int8
+  freeze: true

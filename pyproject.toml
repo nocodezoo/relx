@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "relx"
+version = "0.1.0"
+description = "Distilled Ken Burns video model for real estate"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.35.0",
+    "diffusers>=0.25.0",
+    "open-clip-torch>=2.24.0",
+    "lpips>=0.1.4",
+    "torchmetrics>=1.2.0",
+    "wandb>=0.16.0",
+    "onnxruntime>=1.17.0",
+    "tensorrt>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/relx", "src/training", "src/data", "src/evaluation"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

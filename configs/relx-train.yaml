@@ -1,0 +1,36 @@
+# Training config for RELX
+
+training:
+  num_epochs: 50
+  batch_size: 8
+  num_workers: 4
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 500
+  validation_every: 1
+  checkpoint_every: 500
+  early_stop_patience: 10
+
+loss:
+  lpips_weight: 1.0
+  mse_weight: 0.5
+  temporal_weight: 0.1
+  lpips_net: vgg
+
+data:
+  train_split: 0.9
+  image_size: 512
+  max_images: 10000
+  cache_dir: ./data/cache
+
+teacher:
+  model_path: lightricks/LTX-Video
+  num_inference_steps: 50
+  guidance_scale: 1.0
+
+logging:
+  wandb_project: relx
+  log_every: 10
+  tensorboard: true
